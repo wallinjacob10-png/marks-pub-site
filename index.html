@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mark's Pub | Camby, Indiana</title>
+  <meta
+    name="description"
+    content="Mark's Pub in Camby, Indiana. Pub food, duckpin bowling, pool, darts, weekly live events, and a family-friendly atmosphere."
+  />
+  <style>
+    :root{
+      --bg:#f4f0eb;
+      --bg-2:#efe8df;
+      --card:#fffaf5;
+      --text:#171717;
+      --muted:#665d56;
+      --red:#e32012;
+      --red-dark:#b41409;
+      --gold:#c89a46;
+      --line:rgba(0,0,0,.08);
+      --shadow:0 14px 34px rgba(0,0,0,.12);
+      --radius-xl:28px;
+      --radius-lg:20px;
+      --radius-md:14px;
+      --max:1240px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:Inter, Arial, Helvetica, sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(227,32,18,.06), transparent 22%),
+        radial-gradient(circle at bottom right, rgba(200,154,70,.08), transparent 26%),
+        var(--bg);
+      line-height:1.5;
+    }
+    img{max-width:100%;display:block}
+    a{text-decoration:none;color:inherit}
+
+    .container{
+      width:min(calc(100% - 32px), var(--max));
+      margin:0 auto;
+    }
+
+    .eyebrow{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding:8px 14px;
+      border-radius:999px;
+      background:rgba(227,32,18,.08);
+      color:var(--red-dark);
+      font-size:.82rem;
+      font-weight:800;
+      letter-spacing:.12em;
+      text-transform:uppercase;
+    }
+
+    .title{
+      font-family:Georgia, "Times New Roman", serif;
+      font-size:clamp(2.4rem, 5vw, 4.7rem);
+      line-height:.95;
+      letter-spacing:-.04em;
+      margin:18px 0 16px;
+    }
+
+    .section-title{
+      font-family:Georgia, "Times New Roman", serif;
+      font-size:clamp(2rem, 4.4vw, 3.7rem);
+      line-height:.96;
+      letter-spacing:-.035em;
+      margin:16px 0 12px;
+    }
+
+    .copy{
+      color:var(--muted);
+      font-size:clamp(1rem, 1.8vw, 1.12rem);
+      max-width:720px;
+    }
+
+    .btn-row{display:flex;flex-wrap:wrap;gap:14px}
+    .btn{
+      border:none;
+      cursor:pointer;
+      min-height:52px;
+      padding:0 22px;
+      border-radius:999px;
+      font-weight:800;
+      font-size:1rem;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      transition:.2s ease;
+    }
+    .btn:hover{transform:translateY(-2px)}
+    .btn-primary{
+      background:linear-gradient(180deg, #ff2d1d, var(--red));
+      color:#fff;
+      box-shadow:0 14px 30px rgba(227,32,18,.24);
+    }
+    .btn-secondary{
+      background:#fff;
+      color:var(--text);
+      border:1px solid var(--line);
+      box-shadow:0 10px 24px rgba(0,0,0,.06);
+    }
+
+    header{
+      position:sticky;
+      top:0;
+      z-index:1000;
+      background:rgba(244,240,235,.88);
+      backdrop-filter:blur(14px);
+      border-bottom:1px solid rgba(0,0,0,.05);
+    }
+
+    .nav{
+      min-height:84px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:20px;
+      position:relative;
+    }
+
+    .logo{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      font-weight:900;
+    }
+    .logo-tag{
+      color:#2257b4;
+      background:#fff;
+      border:2px solid rgba(34,87,180,.18);
+      padding:6px 10px;
+      border-radius:10px;
+      transform:rotate(-10deg);
+      font-size:1rem;
+      font-weight:800;
+      box-shadow:0 6px 16px rgba(0,0,0,.08);
+    }
+    .logo-text{
+      color:var(--red);
+      font-family:Arial Black, Arial, sans-serif;
+      font-size:clamp(2rem, 5vw, 3.5rem);
+      line-height:1;
+      text-transform:uppercase;
+      letter-spacing:-.05em;
+    }
+
+    .nav-links{
+      display:flex;
+      align-items:center;
+      gap:28px;
+      font-weight:700;
+    }
+    .nav-links a{
+      position:relative;
+    }
+    .nav-links a::after{
+      content:"";
+      position:absolute;
+      left:0;
+      bottom:-8px;
+      width:0;
+      height:2px;
+      background:var(--red);
+      transition:.25s ease;
+    }
+    .nav-links a:hover::after{width:100%}
+
+    .mobile-toggle{
+      display:none;
+      width:48px;
+      height:48px;
+      border-radius:14px;
+      border:1px solid var(--line);
+      background:#fff;
+      cursor:pointer;
+      font-size:1.2rem;
+      font-weight:900;
+    }
+
+    section{padding:54px 0}
+    .anchor{scroll-margin-top:110px}
+
+    .hero{
+      padding:58px 0 42px;
+    }
+    .hero-grid{
+      display:grid;
+      grid-template-columns:1.06fr .94fr;
+      gap:26px;
+      align-items:stretch;
+    }
+    .card{
+      background:rgba(255,250,245,.86);
+      border:1px solid var(--line);
+      border-radius:var(--radius-xl);
+      box-shadow:var(--shadow);
+    }
+    .hero-copy{
+      padding:clamp(28px, 4vw, 50px);
+      min-height:640px;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+    }
+    .hero-copy p{margin:0 0 28px}
+    .hero-stats{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:14px;
+      margin-top:28px;
+    }
+    .stat{
+      background:#fff;
+      border:1px solid var(--line);
+      border-radius:18px;
+      padding:16px;
+    }
+    .stat strong{
+      display:block;
+      margin-bottom:4px;
+      font-size:1.08rem;
+    }
+    .stat span{
+      color:var(--muted);
+      font-size:.93rem;
+    }
+
+    .hero-image{
+      min-height:640px;
+      position:relative;
+      overflow:hidden;
+      background:
+        linear-gradient(180deg, rgba(10,10,10,.18), rgba(10,10,10,.48)),
+        url("images/hero-bowling.jpg") center/cover no-repeat;
+    }
+    .hero-overlay{
+      position:absolute;
+      left:24px;
+      right:24px;
+      bottom:24px;
+      background:rgba(17,17,17,.74);
+      color:#fff;
+      border:1px solid rgba(255,255,255,.14);
+      border-radius:24px;
+      padding:22px;
+    }
+    .hero-overlay h3{
+      margin:0 0 8px;
+      font-size:1.35rem;
+    }
+    .hero-overlay p{
+      margin:0;
+      color:rgba(255,255,255,.82);
+    }
+
+    .section-head{
+      display:flex;
+      justify-content:space-between;
+      align-items:end;
+      gap:18px;
+      margin-bottom:26px;
+    }
+
+    .features{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:20px;
+    }
+    .feature{
+      overflow:hidden;
+    }
+    .feature-img{
+      aspect-ratio:4/3;
+      overflow:hidden;
+      background:var(--bg-2);
+    }
+    .feature-img img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+    }
+    .feature-body{
+      padding:20px;
+    }
+    .feature-body h3{
+      margin:0 0 8px;
+      font-size:1.26rem;
+    }
+    .feature-body p{
+      margin:0;
+      color:var(--muted);
+    }
+
+    .bowling-grid{
+      display:grid;
+      grid-template-columns:.95fr 1.05fr;
+      gap:24px;
+      align-items:stretch;
+    }
+    .bowling-photo{
+      overflow:hidden;
+      min-height:100%;
+    }
+    .bowling-photo img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      min-height:540px;
+    }
+    .bowling-copy{
+      padding:clamp(26px,4vw,42px);
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+    }
+    .lane-info{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:14px;
+      margin:22px 0 28px;
+    }
+    .lane-box{
+      background:#fff;
+      border:1px solid var(--line);
+      border-radius:18px;
+      padding:18px;
+    }
+    .lane-box strong{
+      display:block;
+      margin-bottom:4px;
+      color:var(--red-dark);
+    }
+    .lane-box span{
+      color:var(--muted);
+      font-size:.95rem;
+    }
+
+    .events-grid{
+      display:grid;
+      grid-template-columns:.92fr 1.08fr;
+      gap:24px;
+      align-items:stretch;
+    }
+    .events-poster{
+      padding:20px;
+      background:linear-gradient(180deg, rgba(5,17,58,.16), rgba(5,17,58,.08)), #091540;
+      display:grid;
+      place-items:center;
+    }
+    .events-poster img{
+      width:100%;
+      max-height:560px;
+      object-fit:contain;
+      border-radius:20px;
+      box-shadow:0 18px 40px rgba(0,0,0,.26);
+    }
+    .events-copy{
+      padding:clamp(26px,4vw,42px);
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+    }
+    .event-list{
+      display:grid;
+      gap:14px;
+      margin:20px 0 28px;
+    }
+    .event-item{
+      background:#fff;
+      border:1px solid var(--line);
+      border-left:5px solid var(--red);
+      border-radius:18px;
+      padding:16px 18px;
+      display:flex;
+      justify-content:space-between;
+      gap:16px;
+      align-items:center;
+    }
+    .event-item strong{display:block}
+    .event-item span{color:var(--muted)}
+    .event-day{
+      white-space:nowrap;
+      font-weight:900;
+      color:var(--red-dark);
+    }
+
+    .triples{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:18px;
+      margin-top:24px;
+    }
+    .triple{
+      padding:22px;
+    }
+    .triple .num{
+      font-family:Georgia, "Times New Roman", serif;
+      font-size:clamp(2.6rem, 5vw, 4rem);
+      line-height:1;
+      margin-bottom:12px;
+    }
+    .triple h4{
+      margin:0 0 8px;
+      font-size:1.24rem;
+    }
+    .triple p{
+      margin:0;
+      color:var(--muted);
+    }
+
+    .menu-tabs{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-bottom:18px;
+    }
+    .tab{
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.82);
+      border-radius:999px;
+      padding:12px 16px;
+      font-weight:800;
+      cursor:pointer;
+      transition:.2s ease;
+    }
+    .tab.active,.tab:hover{
+      background:var(--red);
+      color:#fff;
+      border-color:var(--red);
+      box-shadow:0 10px 22px rgba(227,32,18,.2);
+    }
+    .menu-note{
+      color:var(--muted);
+      margin-bottom:18px;
+      font-size:.95rem;
+    }
+    .menu-grid{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:18px;
+    }
+    .menu-item{
+      padding:18px;
+      display:flex;
+      gap:16px;
+      align-items:flex-start;
+      min-height:132px;
+    }
+    .menu-thumb{
+      width:104px;
+      min-width:104px;
+      height:80px;
+      border-radius:18px;
+      overflow:hidden;
+      background:var(--bg-2);
+      border:1px solid var(--line);
+    }
+    .menu-thumb img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+    }
+    .menu-body{
+      width:100%;
+    }
+    .menu-head{
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-start;
+      gap:14px;
+      margin-bottom:6px;
+    }
+    .menu-head h3{
+      margin:0;
+      font-size:1.12rem;
+      line-height:1.15;
+    }
+    .price{
+      color:var(--red-dark);
+      font-weight:900;
+      white-space:nowrap;
+    }
+    .menu-body p{
+      margin:0;
+      color:var(--muted);
+      font-size:.95rem;
+    }
+
+    .gallery-grid{
+      display:grid;
+      grid-template-columns:1.1fr .9fr .9fr;
+      grid-template-rows:280px 280px;
+      gap:18px;
+    }
+    .gallery{
+      position:relative;
+      overflow:hidden;
+      min-height:100%;
+    }
+    .gallery.large{
+      grid-row:span 2;
+    }
+    .gallery img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+    }
+    .gallery::after{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:linear-gradient(180deg, transparent 56%, rgba(0,0,0,.5));
+    }
+    .gallery-label{
+      position:absolute;
+      left:18px;
+      bottom:18px;
+      z-index:2;
+      color:#fff;
+      font-weight:800;
+    }
+
+    .visit-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:24px;
+    }
+    .visit-card,.about-card{
+      padding:clamp(24px,4vw,38px);
+    }
+    .visit-card p,.about-card p{
+      margin:0 0 16px;
+      color:var(--muted);
+    }
+    .info-list{
+      display:grid;
+      gap:12px;
+      margin-top:10px;
+    }
+    .info-row{
+      display:flex;
+      justify-content:space-between;
+      gap:18px;
+      padding:14px 0;
+      border-bottom:1px solid rgba(0,0,0,.08);
+    }
+    .info-row:last-child{border-bottom:none}
+    .info-row span:first-child{font-weight:800}
+
+    .footer{
+      padding:24px 0 50px;
+    }
+    .footer-wrap{
+      background:#141414;
+      color:#fff;
+      border-radius:30px;
+      padding:30px;
+      display:grid;
+      grid-template-columns:1.08fr .92fr;
+      gap:24px;
+    }
+    .footer-wrap p,.footer-wrap a{color:rgba(255,255,255,.82)}
+    .footer-links{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:24px;
+    }
+    .footer-links ul{
+      list-style:none;
+      padding:0;
+      margin:0;
+      display:grid;
+      gap:10px;
+    }
+    .footer-links h4,.footer-brand h3{
+      margin-top:0;
+      margin-bottom:12px;
+    }
+
+    @media (max-width:1100px){
+      .hero-grid,.bowling-grid,.events-grid,.visit-grid,.footer-wrap{
+        grid-template-columns:1fr;
+      }
+      .features,.menu-grid{
+        grid-template-columns:repeat(2,1fr);
+      }
+      .gallery-grid{
+        grid-template-columns:repeat(2,1fr);
+        grid-template-rows:260px 260px 260px;
+      }
+      .gallery.large{
+        grid-row:span 1;
+        grid-column:span 2;
+      }
+    }
+
+    @media (max-width:860px){
+      .nav-links,.nav-cta{display:none}
+      .mobile-toggle{display:inline-flex;align-items:center;justify-content:center}
+      .nav.open .nav-links{
+        display:grid;
+        position:absolute;
+        top:84px;
+        left:0;
+        right:0;
+        background:rgba(255,250,245,.98);
+        border:1px solid var(--line);
+        border-radius:20px;
+        box-shadow:var(--shadow);
+        padding:14px;
+        gap:8px;
+      }
+      .nav.open .nav-links a{
+        padding:12px 10px;
+        border-radius:12px;
+      }
+      .hero-stats,.lane-info,.triples{
+        grid-template-columns:1fr;
+      }
+    }
+
+    @media (max-width:640px){
+      .container{width:min(calc(100% - 24px), var(--max))}
+      .section-head{
+        flex-direction:column;
+        align-items:flex-start;
+      }
+      .features,.menu-grid,.gallery-grid{
+        grid-template-columns:1fr;
+      }
+      .gallery.large{grid-column:auto}
+      .gallery-grid{grid-template-rows:repeat(5,230px)}
+      .menu-item{
+        flex-direction:column;
+      }
+      .menu-thumb{
+        width:100%;
+        height:180px;
+      }
+      .hero-copy,.events-copy,.bowling-copy,.visit-card,.about-card{
+        padding:24px;
+      }
+      .footer-links{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav" id="siteNav">
+      <a href="#top" class="logo" aria-label="Mark's Pub home">
+        <span class="logo-tag">MARK'S</span>
+        <span class="logo-text">PUB</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#menu">Menu</a>
+        <a href="#bowling">Bowling</a>
+        <a href="#events">Live Events</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#visit">Visit</a>
+        <a href="apply.html">Careers</a>
+      </nav>
+
+      <div class="nav-cta" style="display:flex; gap:12px; flex-wrap:wrap;">
+        <a class="btn btn-secondary" href="apply.html">We're Hiring</a>
+        <a class="btn btn-primary" href="reserve.html">Reserve a Lane</a>
+      </div>
+
+      <button class="mobile-toggle" id="mobileToggle" aria-label="Open menu">☰</button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="card hero-copy">
+          <span class="eyebrow">Camby, Indiana • Food, Bowling, Events</span>
+          <h1 class="title">The neighborhood pub where dinner turns into bowling, drinks, and a better night out.</h1>
+          <p class="copy">
+            Mark's Pub mixes family-friendly pub food with duckpin bowling, pool, darts, cold drinks, and weekly entertainment.
+            Come in for a burger and stay because there is actually something to do.
+          </p>
+
+          <div class="btn-row">
+            <a class="btn btn-primary" href="#menu">View Menu</a>
+            <a class="btn btn-secondary" href="reserve.html">Reserve a Lane</a>
+            <a class="btn btn-secondary" href="#events">See Weekly Events</a>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat">
+              <strong>Duckpin Bowling</strong>
+              <span>Built for families, groups, and casual nights out.</span>
+            </div>
+            <div class="stat">
+              <strong>Pub Food</strong>
+              <span>Burgers, wraps, pizza, dinners, and shareables.</span>
+            </div>
+            <div class="stat">
+              <strong>Weekly Fun</strong>
+              <span>Trivia, DJ bingo, karaoke, and live music.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card hero-image" aria-label="Duckpin bowling at Mark's Pub">
+          <div class="hero-overlay">
+            <h3>Reserve a lane and make the whole night easy.</h3>
+            <p>Good food, duckpin bowling, drinks, and entertainment all in one place.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="anchor" id="experience">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">What people come for</span>
+            <h2 class="section-title">A pub first, with way more to do</h2>
+            <p class="copy">
+              The layout below keeps the vibe simple: food, drinks, games, and bowling all get their own visual space so the site reads faster and feels more premium.
+            </p>
+          </div>
+        </div>
+
+        <div class="features">
+          <article class="card feature">
+            <div class="feature-img"><img src="images/pub-food.jpg" alt="Pub food at Mark's Pub"></div>
+            <div class="feature-body">
+              <h3>Pub Food</h3>
+              <p>Comfort food favorites, sandwiches, burgers, pizza, and classic dinners that feel right at home in a neighborhood pub.</p>
+            </div>
+          </article>
+
+          <article class="card feature">
+            <div class="feature-img"><img src="images/drinks.jpg" alt="Bar drinks at Mark's Pub"></div>
+            <div class="feature-body">
+              <h3>Drinks</h3>
+              <p>Cold beer, cocktails, and a relaxed bar atmosphere that works for both dinner and late-night fun.</p>
+            </div>
+          </article>
+
+          <article class="card feature">
+            <div class="feature-img"><img src="images/games.jpg" alt="Pool and games at Mark's Pub"></div>
+            <div class="feature-body">
+              <h3>Games</h3>
+              <p>Pool, darts, and a sports-bar feel that gives people a reason to stay longer.</p>
+            </div>
+          </article>
+
+          <article class="card feature" id="bowling">
+            <div class="feature-img"><img src="images/duckpin.jpg" alt="Duckpin bowling at Mark's Pub"></div>
+            <div class="feature-body">
+              <h3>Duckpin Bowling</h3>
+              <p>Smaller balls, fast games, and a more social experience that fits families, date nights, and groups.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="anchor">
+      <div class="container bowling-grid">
+        <div class="card bowling-photo">
+          <img src="images/bowling-feature.jpg" alt="Bowling lanes and seating at Mark's Pub">
+        </div>
+
+        <div class="card bowling-copy">
+          <span class="eyebrow">Duckpin bowling at Mark's Pub</span>
+          <h2 class="section-title">Reserve a lane before you show up</h2>
+          <p class="copy">
+            Make bowling part of the plan, not a maybe. The reserve page gives guests a simple place to choose a date, time, party size, and contact details before they come in.
+          </p>
+
+          <div class="lane-info">
+            <div class="lane-box">
+              <strong>Date & Time</strong>
+              <span>Guests can choose when they want to come in.</span>
+            </div>
+            <div class="lane-box">
+              <strong>Party Size</strong>
+              <span>Built for couples, families, and group outings.</span>
+            </div>
+            <div class="lane-box">
+              <strong>Special Notes</strong>
+              <span>Birthday, event, or lane preference details.</span>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <a class="btn btn-primary" href="reserve.html">Reserve a Lane</a>
+            <a class="btn btn-secondary" href="#visit">Plan Your Visit</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="anchor" id="events">
+      <div class="container events-grid">
+        <div class="card events-poster">
+          <img src="images/weekly-events.jpg" alt="Weekly events poster for Mark's Pub">
+        </div>
+
+        <div class="card events-copy">
+          <span class="eyebrow">Weekly events & entertainment</span>
+          <h2 class="section-title">There is always something going on at Mark's Pub</h2>
+          <p class="copy">
+            Trivia, DJ bingo, karaoke, and live music give the site more energy and help people understand that this is more than just a place to eat.
+          </p>
+
+          <div class="event-list">
+            <div class="event-item">
+              <div>
+                <strong>Trivia Night</strong>
+                <span>Bring your team and test your knowledge.</span>
+              </div>
+              <div class="event-day">Tuesday</div>
+            </div>
+
+            <div class="event-item">
+              <div>
+                <strong>DJ Bingo</strong>
+                <span>Fast-paced music, prizes, and a crowd favorite.</span>
+              </div>
+              <div class="event-day">Wednesday</div>
+            </div>
+
+            <div class="event-item">
+              <div>
+                <strong>Karaoke</strong>
+                <span>Friday nights that feel louder and more memorable.</span>
+              </div>
+              <div class="event-day">Friday</div>
+            </div>
+
+            <div class="event-item">
+              <div>
+                <strong>Live Music</strong>
+                <span>Weekend energy with local entertainment.</span>
+              </div>
+              <div class="event-day">Saturday</div>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <a class="btn btn-primary" href="#visit">Visit Mark's Pub</a>
+            <a class="btn btn-secondary" href="reserve.html">Book Bowling First</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="triples">
+          <article class="card triple">
+            <div class="num">01</div>
+            <h4>Duckpin Bowling</h4>
+            <p>Smaller lanes and a faster pace make it easier for all kinds of groups to jump in.</p>
+          </article>
+
+          <article class="card triple">
+            <div class="num">02</div>
+            <h4>Pool & Darts</h4>
+            <p>Extra things to do keeps the space feeling more alive than a normal restaurant.</p>
+          </article>
+
+          <article class="card triple">
+            <div class="num">03</div>
+            <h4>Weekly Events</h4>
+            <p>Themed nights create reasons for repeat visits and make the pub feel active all week.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="anchor" id="menu">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Mark's Pub menu</span>
+            <h2 class="section-title">Pub favorites and game-day eats</h2>
+            <p class="copy">A cleaner menu section with tabs so visitors can scan fast instead of staring at one giant menu image.</p>
+          </div>
+        </div>
+
+        <div class="menu-tabs" id="menuTabs"></div>
+        <div class="menu-note">Prices are based on your uploaded menu photos and can be edited easily later.</div>
+        <div class="menu-grid" id="menuGrid"></div>
+      </div>
+    </section>
+
+    <section class="anchor" id="gallery">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Inside the pub</span>
+            <h2 class="section-title">A stronger visual story</h2>
+            <p class="copy">This gallery gives the atmosphere more room to sell itself: food, bar, games, lanes, and events all show up clearly.</p>
+          </div>
+        </div>
+
+        <div class="gallery-grid">
+          <div class="card gallery large">
+            <img src="images/gallery-bowling.jpg" alt="Duckpin bowling lanes">
+            <div class="gallery-label">Bowling Lanes</div>
+          </div>
+          <div class="card gallery">
+            <img src="images/gallery-food.jpg" alt="Food at Mark's Pub">
+            <div class="gallery-label">Food</div>
+          </div>
+          <div class="card gallery">
+            <img src="images/gallery-bar.jpg" alt="Bar area at Mark's Pub">
+            <div class="gallery-label">Bar</div>
+          </div>
+          <div class="card gallery">
+            <img src="images/gallery-games.jpg" alt="Pool and games">
+            <div class="gallery-label">Pool & Darts</div>
+          </div>
+          <div class="card gallery">
+            <img src="images/gallery-events.jpg" alt="Events at Mark's Pub">
+            <div class="gallery-label">Weekly Events</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="anchor" id="visit">
+      <div class="container visit-grid">
+        <div class="card about-card">
+          <span class="eyebrow">About Mark's Pub</span>
+          <h2 class="section-title">A family-friendly pub with a real reason to come back</h2>
+          <p>
+            Mark's Pub works best online when it clearly shows what makes it different: good pub food, duckpin bowling, a casual bar, and weekly entertainment all in one place.
+          </p>
+          <p>
+            This version sharpens that message and makes the bowling reservation path much easier to find.
+          </p>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="reserve.html">Reserve a Lane</a>
+            <a class="btn btn-secondary" href="#menu">Browse the Menu</a>
+          </div>
+        </div>
+
+        <div class="card visit-card">
+          <span class="eyebrow">Plan your visit</span>
+          <h2 class="section-title" style="font-size:clamp(1.9rem, 3.5vw, 2.8rem);">Mark's Pub, Camby, IN</h2>
+          <p>Replace the placeholders below with your real contact details, hours, and map link.</p>
+
+          <div class="info-list">
+            <div class="info-row">
+              <span>Phone</span>
+              <span><a href="tel:3175550199">(317) 555-0199</a></span>
+            </div>
+            <div class="info-row">
+              <span>Address</span>
+              <span>Camby, Indiana</span>
+            </div>
+            <div class="info-row">
+              <span>Bowling Reservations</span>
+              <span><a href="reserve.html">Available Online</a></span>
+            </div>
+            <div class="info-row">
+              <span>Walk-ins</span>
+              <span>Welcome</span>
+            </div>
+          </div>
+
+          <div class="btn-row" style="margin-top:22px">
+            <a class="btn btn-primary" href="#">View on Map</a>
+            <a class="btn btn-secondary" href="reserve.html">Reserve Bowling</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container visit-grid">
+        <div class="card about-card">
+          <span class="eyebrow">Join the team</span>
+          <h2 class="section-title">We're hiring</h2>
+          <p>
+            Looking for bartenders, servers, kitchen help, cooks, and party hosts. Applicants can send in their basic information online so the team can review them and follow up with a phone screen.
+          </p>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="apply.html">Apply Now</a>
+            <a class="btn btn-secondary" href="tel:3175550199">Call the Pub</a>
+          </div>
+        </div>
+
+        <div class="card visit-card">
+          <span class="eyebrow">Open roles</span>
+          <h2 class="section-title" style="font-size:clamp(1.9rem, 3.5vw, 2.8rem);">Positions available</h2>
+          <div class="info-list">
+            <div class="info-row"><span>Bartender</span><span>Now Hiring</span></div>
+            <div class="info-row"><span>Server</span><span>Now Hiring</span></div>
+            <div class="info-row"><span>Kitchen</span><span>Now Hiring</span></div>
+            <div class="info-row"><span>Cook</span><span>Now Hiring</span></div>
+            <div class="info-row"><span>Party Host</span><span>Now Hiring</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-wrap">
+      <div class="footer-brand">
+        <h3 style="font-size:2rem;font-family:Georgia,'Times New Roman',serif;">Mark's Pub</h3>
+        <p>Family-friendly pub food, duckpin bowling, drinks, games, and weekly entertainment in Camby, Indiana.</p>
+        <p style="opacity:.68;font-size:.92rem;margin-top:18px;">© <span id="year"></span> Mark's Pub. All rights reserved.</p>
+      </div>
+
+      <div class="footer-links">
+        <div>
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#bowling">Bowling</a></li>
+            <li><a href="#events">Events</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Visit</h4>
+          <ul>
+            <li><a href="reserve.html">Reserve a Lane</a></li>
+            <li><a href="apply.html">Careers</a></li>
+            <li><a href="#visit">Location & Hours</a></li>
+            <li><a href="#">Facebook</a></li>
+            <li><a href="#">Instagram</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const nav = document.getElementById("siteNav");
+    const toggle = document.getElementById("mobileToggle");
+    const year = document.getElementById("year");
+    year.textContent = new Date().getFullYear();
+
+    toggle.addEventListener("click", () => nav.classList.toggle("open"));
+    document.querySelectorAll(".nav-links a").forEach(link => {
+      link.addEventListener("click", () => nav.classList.remove("open"));
+    });
+
+    const menuData = {
+      "Pub Favorites": [
+        { name: "Grilled Chicken Wrap", price: "$9.99", desc: "Traditional chicken wrap with grilled chicken, lettuce, tomato, and your choice of sauce.", image: "images/menu-wrap.jpg" },
+        { name: "Stromboli", price: "$8.50", desc: "A pizza-style pub favorite that works great for sharing.", image: "images/menu-stromboli.jpg" },
+        { name: "Shredded BBQ Chicken Sandwich", price: "$6.99", desc: "Tender shredded chicken with BBQ sauce on a soft bun.", image: "images/menu-bbq-chicken.jpg" },
+        { name: "16\" Thin Crust Pizza", price: "$12.25", desc: "Thin crust pizza built for game day or family dinner.", image: "images/menu-pizza.jpg" },
+        { name: "Classic Philly", price: "$4.99", desc: "Steak, cheese, peppers, and onions on a hoagie.", image: "images/menu-philly.jpg" },
+        { name: "Giant Breaded Tenderloin", price: "$7.99", desc: "An Indiana-style classic served pub-style.", image: "images/menu-tenderloin.jpg" }
+      ],
+      "Appetizers": [
+        { name: "French Fries", price: "$4.99", desc: "Classic crispy fries for the table.", image: "images/menu-fries.jpg" },
+        { name: "Fried Mushrooms", price: "$6.99", desc: "Golden-fried mushrooms and dipping sauce.", image: "images/menu-mushrooms.jpg" },
+        { name: "Tater Tots", price: "$6.99", desc: "Crispy tots that fit any meal.", image: "images/menu-tots.jpg" },
+        { name: "Mozzarella Sticks", price: "$6.99", desc: "Breaded mozzarella with a warm dipping sauce.", image: "images/menu-mozzarella.jpg" },
+        { name: "Red Pickles", price: "$6.99", desc: "Crunchy fried pickles with pub appeal.", image: "images/menu-pickles.jpg" },
+        { name: "Cheese Fries", price: "$6.99", desc: "Fries topped with melted cheese.", image: "images/menu-cheese-fries.jpg" }
+      ],
+      "Burgers": [
+        { name: "Walk Up Burger", price: "$5.99", desc: "American cheese, grilled onions, pickles, lettuce, tomato, mayo, and bacon.", image: "images/menu-burger.jpg" },
+        { name: "Classic Cheeseburger", price: "$4.99", desc: "Simple, satisfying, and built for burger night.", image: "images/menu-cheeseburger.jpg" },
+        { name: "Blue Cheese Bacon Burger", price: "$6.99", desc: "Bold flavor with bacon and blue cheese.", image: "images/menu-blue-cheese.jpg" },
+        { name: "Mustard Burger", price: "$6.99", desc: "A pub burger with a little extra bite.", image: "images/menu-mustard-burger.jpg" }
+      ],
+      "Sandwiches": [
+        { name: "Pork Tenderloin", price: "$4.99", desc: "A simple pub classic.", image: "images/menu-pork.jpg" },
+        { name: "Chicken Sandwich", price: "$4.99", desc: "Available crispy or grilled, depending on how you want it.", image: "images/menu-chicken-sandwich.jpg" },
+        { name: "Hot Ham & Cheese", price: "$4.99", desc: "Warm, toasted, and easy to like.", image: "images/menu-hot-ham.jpg" },
+        { name: "BBQ Pulled Pork", price: "$4.99", desc: "Smoky pulled pork on a soft bun.", image: "images/menu-pulled-pork.jpg" }
+      ],
+      "Pizza": [
+        { name: "Large 16\" Thin Crust", price: "$12.25", desc: "Thin crust pizza made for sharing.", image: "images/menu-pizza.jpg" },
+        { name: "Pepperoni", price: "Add topping", desc: "Easy crowd-pleaser.", image: "images/menu-pepperoni.jpg" },
+        { name: "Sausage", price: "Add topping", desc: "A hearty pizza add-on.", image: "images/menu-sausage.jpg" },
+        { name: "Mushroom", price: "Add topping", desc: "A classic topping option.", image: "images/menu-mushroom-pizza.jpg" }
+      ],
+      "Dinners": [
+        { name: "White Fish Dinner", price: "$10.99", desc: "Hand-breaded and fried with fries, Texas toast, and tartar sauce.", image: "images/menu-fish-dinner.jpg" },
+        { name: "Sirloin Dinner", price: "$11.99", desc: "A steak dinner with your choice of sides.", image: "images/menu-sirloin.jpg" },
+        { name: "T-Bone Dinner", price: "$12.99", desc: "A bigger dinner option for hearty appetites.", image: "images/menu-tbone.jpg" }
+      ],
+      "Lighter Fare": [
+        { name: "Side Salad", price: "$2.50", desc: "Fresh greens for a lighter choice.", image: "images/menu-salad.jpg" },
+        { name: "Bowl of Chili", price: "$3.50 / $4.50", desc: "Warm, simple, and satisfying.", image: "images/menu-chili.jpg" },
+        { name: "Cottage Cheese", price: "$2.50", desc: "A lighter side option.", image: "images/menu-cottage-cheese.jpg" }
+      ],
+      "Dessert": [
+        { name: "Funnel Stix", price: "$4.99", desc: "Served warm with chocolate or strawberry dipping sauce.", image: "images/menu-dessert.jpg" }
+      ]
+    };
+
+    const menuTabs = document.getElementById("menuTabs");
+    const menuGrid = document.getElementById("menuGrid");
+    let active = "Pub Favorites";
+
+    function renderTabs(){
+      menuTabs.innerHTML = "";
+      Object.keys(menuData).forEach(category => {
+        const btn = document.createElement("button");
+        btn.className = `tab ${category === active ? "active" : ""}`;
+        btn.textContent = category;
+        btn.addEventListener("click", () => {
+          active = category;
+          renderTabs();
+          renderMenu();
+        });
+        menuTabs.appendChild(btn);
+      });
+    }
+
+    function renderMenu(){
+      menuGrid.innerHTML = "";
+      menuData[active].forEach(item => {
+        const card = document.createElement("article");
+        card.className = "card menu-item";
+        card.innerHTML = `
+          <div class="menu-thumb">
+            <img src="${item.image}" alt="${item.name}">
+          </div>
+          <div class="menu-body">
+            <div class="menu-head">
+              <h3>${item.name}</h3>
+              <div class="price">${item.price}</div>
+            </div>
+            <p>${item.desc}</p>
+          </div>
+        `;
+        menuGrid.appendChild(card);
+      });
+    }
+
+    renderTabs();
+    renderMenu();
+  </script>
+</body>
+</html>
