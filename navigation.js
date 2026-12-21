@@ -22,20 +22,49 @@ if(viewer?.showModal){
  function displayPhoto(i){
   current=(i+links.length)%links.length
   large.src=links[current].href
-  large.alt=links[current].querySelector('img').alt
+  large.alt=links[current].alt
   viewer.querySelector('#position').textContent=title+' • '+(current+1)+' / '+links.length
   viewer.querySelector('#description').textContent=large.alt
  }
  for(const gallery of document.querySelectorAll(".lane-shots, .showcase")){
- const group=[...gallery.querySelectorAll("a")]
- group.forEach((link,i)=>link.addEventListener('click',event=>{
-  if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return
-  event.preventDefault()
-  links=group
-  title=gallery.matches(".showcase")?"Mark’s Pub":"Bowling"
-  displayPhoto(i)
-  viewer.showModal()
- }))
+  const home=gallery.matches('.showcase')
+  const slots=[...gallery.querySelectorAll('a')]
+  const photos=slots.map(a=>({href:a.href,alt:a.querySelector('img').alt}))
+  const order=photos.slice()
+  function render(i){
+   const link=slots[i], img=link.querySelector('img'), photo=order[i]
+   link.href=img.src=photo.href
+   img.alt=photo.alt
+   link.setAttribute('aria-label',(i?'Show as main photo: ':'Enlarge photo: ')+photo.alt)
+  }
+  slots.forEach((link,i)=>{
+   if(home){
+    render(i)
+    link.setAttribute('role','button')
+    link.addEventListener('keydown',event=>{
+     if(event.key===' '){
+      event.preventDefault()
+      if(!event.repeat)link.click()
+     }
+    })
+   }
+   link.addEventListener('click',event=>{
+    if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return
+    event.preventDefault()
+    if(home && i){
+     const previous=order[0]
+     order[0]=order[i]
+     order[i]=previous
+     render(0)
+     render(i)
+     return
+    }
+    links=photos
+    title=home?'Mark’s Pub':'Bowling'
+    displayPhoto(photos.indexOf(order[i]))
+    viewer.showModal()
+   })
+  })
  }
  viewer.querySelector('#dismiss').onclick=()=>viewer.close()
  viewer.querySelector('#prev').onclick=()=>displayPhoto(current-1)

@@ -260,3 +260,4 @@ html:has(#viewer[open]){overflow:hidden}
  .home .hero .wrap{grid-template-columns:minmax(0,1fr);gap:26px;padding-block:30px}
  .showcase{gap:5px}
 }
+.showcase a[role="button"]:not(:first-child){cursor:pointer}
