@@ -33,15 +33,16 @@ section{padding:42px 0;border-top:1px solid #d8e0ed}
 article{display:grid;grid-template-columns:1fr auto;gap:6px 12px;padding:18px 0;border-bottom:1px dotted #afbed4}
 article p{grid-column:1/-1;color:#475974;margin:0}
 strong{color:#b41830}
-.events{grid-template-columns:repeat(4,1fr);gap:12px;margin:24px 0}
+.events{grid-template-columns:repeat(3,1fr);gap:12px;margin:24px 0}
 .events div{padding:18px;background:#eef4fc;border-radius:8px}
+.more-events{font-size:1.45rem;margin-top:32px}
 .events h3{font-size:1.45rem}
 @media(max-width:760px){
 header .wrap{gap:0}
 nav{gap:0;justify-content:center}
 nav a{padding:0 7px}
 .grid{grid-template-columns:1fr}
-.events{grid-template-columns:1fr 1fr}
+.events{grid-template-columns:1fr}
 }
 @media(max-width:480px){
 .events{grid-template-columns:1fr}article{grid-template-columns:1fr minmax(0,max-content)}strong{max-width:7ch;text-align:right}
