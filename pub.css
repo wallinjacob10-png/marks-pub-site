@@ -76,7 +76,15 @@ h1{font-size:clamp(2.5rem,6.6vw,5rem)}
 .home .hero .wrap>div{padding:48px 0}
 .hero b{display:flex;align-items:center;gap:10px}
 .hero b:before{content:"";width:30px;height:4px;background:#ff5365}
-.feature{width:47%;height:100%;object-fit:cover;position:absolute;top:0;right:0;object-position:10% 50%}
+.showcase{margin:0;width:47%;height:100%;position:absolute;top:0;right:0;overflow:hidden}
+.feature{width:100%;height:100%;object-fit:cover;object-position:10% 50%;display:block}
+.feature[src$="four-lanes.webp"]{object-position:25% 45%}
+.feature[src$="storefront.png"]{object-position:50% 22%}
+.slide-controls:not([hidden]){display:flex;align-items:center;gap:6px;position:absolute;right:12px;bottom:12px;border-radius:30px;background:#071935eb;border:1px solid #ffffff85}
+.slide-controls button{font:24px/1 Arial;color:white;background:transparent;border:0;width:44px;height:44px;border-radius:50%;cursor:pointer}
+.slide-controls button:hover{background:#ffffff30}
+.slide-controls span{font:bold 14px Arial;color:white}
+
 
 
 
@@ -99,7 +107,7 @@ header .wrap{justify-content:center}
 header nav{width:100%;font-size:.9rem}
 .home .hero .wrap,#visit{display:block}
 .home .hero .wrap>div{padding:40px 0 30px}
-.feature{position:static;width:100%;height:clamp(154px,48vw,260px);display:block;border-radius:12px}
+.showcase{position:relative;width:100%;height:clamp(154px,48vw,260px);display:block;border-radius:12px}
 .photos{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 #visit img{margin-bottom:22px}
 section{padding:36px 0}
@@ -249,3 +257,4 @@ html:has(#viewer[open]){overflow:hidden}
   #bar-photos>div{grid-row:1}
 }
 @media print{#bar-photos{display:none}}
+@media(max-width:760px){.feature[src$="storefront.png"]{object-position:50% 40%}}
