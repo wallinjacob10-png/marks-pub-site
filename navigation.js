@@ -23,12 +23,12 @@ if(viewer?.showModal){
   current=(i+links.length)%links.length
   large.src=links[current].href
   large.alt=links[current].alt
-  viewer.querySelector('#position').textContent=title+' • '+(current+1)+' / '+links.length
+  viewer.querySelector('#position').textContent=links.length===1 ? title : title+' • '+(current+1)+' / '+links.length
   viewer.querySelector('#description').textContent=large.alt
  }
- for(const gallery of document.querySelectorAll(".lane-shots, .showcase")){
+ for(const gallery of document.querySelectorAll(".lane-shots, .showcase, .photos, #visit, #bar-photos")){
   const home=gallery.matches('.showcase')
-  const slots=[...gallery.querySelectorAll('a')]
+  const slots=[...gallery.querySelectorAll('a[href^="photos/"]')]
   const photos=slots.map(a=>({href:a.href,alt:a.querySelector('img').alt}))
   const order=photos.slice()
   function render(i){
@@ -60,12 +60,18 @@ if(viewer?.showModal){
      return
     }
     links=photos
-    title=home?'Mark’s Pub':'Bowling'
+    title=gallery.matches('.lane-shots')?'Bowling':gallery.matches('.photos')?'Food':gallery.id==='visit'?'Plan your visit':gallery.id==='bar-photos'?'At the bar':'Mark’s Pub'
+    for(const button of viewer.querySelectorAll('#prev,#next'))button.hidden=links.length===1
     displayPhoto(photos.indexOf(order[i]))
     viewer.showModal()
    })
   })
  }
+ viewer.addEventListener('click',event=>{
+  if(event.target!==viewer)return
+  const rect=viewer.getBoundingClientRect()
+  if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)viewer.close()
+ })
  viewer.querySelector('#dismiss').onclick=()=>viewer.close()
  viewer.querySelector('#prev').onclick=()=>displayPhoto(current-1)
  viewer.querySelector('#next').onclick=()=>displayPhoto(current+1)

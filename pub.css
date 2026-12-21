@@ -91,7 +91,7 @@ h1{font-size:clamp(2.5rem,6.6vw,5rem)}
 .photos img,#visit img{width:100%;border-radius:10px;display:block}
 .photos img{aspect-ratio:4/3;object-fit:cover}
 .photos a:hover img{filter:brightness(.9)}
-#visit{grid-template-columns:1fr 1fr;align-items:center;gap:5%}
+#visit{grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;gap:5%}
 .events div{border-top:4px solid #c7162e}
 @media(max-width:760px){
 header .wrap{justify-content:center}
@@ -118,11 +118,14 @@ header details{display:none}
 .actions .second:hover{background:#dbeaff}
 .menu-title{align-items:baseline;gap:0 24px}
 .menu-title a{display:block;padding:10px 0}
-.lanes{margin:0 0 36px;padding:clamp(22px,4vw,48px);justify-content:space-between;background:#0b2554;color:white;border-radius:16px;border-left:6px solid #ce1830}
-.lanes b{color:#c9deff}
+.lanes{padding:42px 0;border-top:1px solid #d8e0ed;gap:5%;flex-wrap:nowrap}
 .lanes h2{font-size:clamp(2rem,4vw,2.8rem)}
 .lanes p{max-width:52ch;margin-bottom:0}
-.lanes a{color:white}
+.lanes>div,.lanes .lane-teaser{width:47.5%;min-width:0}
+#visit>a,.photos a[href^="photos/"]{cursor:zoom-in}
+.viewer-nav{justify-content:center}
+#description{flex:1}
+@media(max-width:760px){.lanes{flex-direction:column;gap:22px;padding:36px 0}.lanes>div,.lanes .lane-teaser{width:100%}}
 @media(max-width:760px){
 header .wrap{display:block;position:relative}
 header .wrap>nav{display:none}
@@ -195,8 +198,7 @@ article{padding:24px 0;gap:10px}
 .lane-shots a,.lane-teaser{display:block;min-width:0;min-height:0;border-radius:10px;overflow:hidden;cursor:zoom-in}
 .lane-shots img,.lane-teaser img{width:100%;height:auto;display:block}
 .lane-shots a:hover img,.lane-teaser:hover img{filter:brightness(1.18)}
-.lanes>div{flex:1 1 320px}
-.lanes .lane-teaser{flex:1 1 340px;cursor:pointer}
+.lanes .lane-teaser{cursor:pointer}
 .bowling-hero .wrap{display:grid;grid-template-columns:4fr 5fr;gap:5%}
 .bowling-hero h1{font-size:clamp(2.6rem,5vw,4.6rem)}
 .bowling-hero .lane-shots{margin:0;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;min-width:0}
