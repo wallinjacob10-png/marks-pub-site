@@ -222,3 +222,38 @@ html:has(#viewer[open]){overflow:hidden}
 }
 @media print{#lane-photos,.lane-shots,.photo-nav{display:none}}
 .bowling-hero .lane-shots a:not(:first-child) img{min-height:44px;object-fit:cover}
+
+/* Frame the bar high enough to retain the TVs and counter. */
+.feature[data-scene="bar"]{object-position:50% 19%}
+#bar-photos{
+  display:grid;
+  grid-template-columns:minmax(0,365px) minmax(0,1fr);
+  align-items:center;
+  gap:clamp(24px,6vw,76px);
+  padding:clamp(20px,4vw,44px);
+  margin:12px 0 36px;
+  border:0;
+  border-radius:16px;
+  background:#eef4fc;
+}
+#bar-photos>a{display:block;cursor:zoom-in}
+.bar-portrait{width:100%;height:auto;display:block;border-radius:10px}
+#bar-photos p{max-width:46ch;color:#344b6b}
+#bar-photos div a{margin-right:16px}
+.photos img[src$="/wrap.jpg"]{object-position:50% 28%}
+.photos img[src$="/fries.jpg"]{object-position:50% 34%}
+.photos img[src$="/dessert.jpg"]{object-position:50% 39%}
+#visit img{height:auto;object-fit:contain}
+@media(max-width:760px){
+  #bar-photos{grid-template-columns:minmax(0,1fr);gap:20px}
+  #bar-photos>a{width:100%;max-width:365px;justify-self:center}
+  #bar-photos>div{grid-row:1}
+  .feature[data-scene]{height:clamp(186px,58vw,330px)}
+}
+@media print{#bar-photos{display:none}}
+#scenes:not([hidden]){display:flex;position:absolute;right:16px;bottom:16px;padding:4px;background:#061638ed;border:1px solid #ffffff80;border-radius:30px;box-shadow:0 3px 15px #0004}
+#scenes button{min-height:44px;padding:0 18px;border:0;border-radius:22px;background:transparent;color:white;font:bold .9rem Arial;cursor:pointer}
+#scenes button[aria-pressed=true]{background:white;color:#0d2a59}
+#scenes button:hover{text-decoration:underline}
+@media(max-width:760px){#scenes:not([hidden]){right:10px;bottom:42px}}
+@media print{#scenes{display:none!important}}
