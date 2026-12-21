@@ -35,9 +35,9 @@
 <a href="#dessert">Dessert</a></nav>
 <p>Ask staff about today’s prices, drink choices and availability. If you have a food allergy, check ingredients and preparation with staff before ordering.</p>
 <div class="grid"><section class="category" tabindex="-1" id="pub-favorites"><h3>Pub Favorites</h3>
-<article><h4>Grilled Chicken Wrap</h4><strong>$9.99</strong><p>Traditional chicken wrap with grilled chicken, lettuce, tomato, and your choice of sauce.</p></article>
-<article><h4>Stromboli</h4><strong>$8.50</strong><p>A pizza-style pub favorite that works great for sharing.</p></article>
-<article><h4>Shredded BBQ Chicken Sandwich</h4><strong>$6.99</strong><p>Tender shredded chicken with BBQ sauce on a soft bun.</p></article>
+<article id="dish-wrap" tabindex="-1"><h4>Grilled Chicken Wrap</h4><strong>$9.99</strong><p>Traditional chicken wrap with grilled chicken, lettuce, tomato, and your choice of sauce.</p></article>
+<article id="dish-fries" tabindex="-1"><h4>Stromboli</h4><strong>$8.50</strong><p>A pizza-style pub favorite that works great for sharing.</p></article>
+<article id="dish-soup" tabindex="-1"><h4>Shredded BBQ Chicken Sandwich</h4><strong>$6.99</strong><p>Tender shredded chicken with BBQ sauce on a soft bun.</p></article>
 <article><h4>16" Thin Crust Pizza</h4><strong>$12.25</strong><p>Thin crust pizza built for game day or family dinner.</p></article>
 <article><h4>Classic Philly</h4><strong>$4.99</strong><p>Steak, cheese, peppers, and onions on a hoagie.</p></article>
 <article><h4>Giant Breaded Tenderloin</h4><strong>$7.99</strong><p>An Indiana-style classic served pub-style.</p></article>
@@ -49,6 +49,7 @@
 <article><h4>Mozzarella Sticks</h4><strong>$6.99</strong><p>Breaded mozzarella with a warm dipping sauce.</p></article>
 <article><h4>Red Pickles</h4><strong>$6.99</strong><p>Crunchy fried pickles with pub appeal.</p></article>
 <article><h4>Cheese Fries</h4><strong>$6.99</strong><p>Fries topped with melted cheese.</p></article>
+<div class="special" id="dish-grilled" tabindex="-1"><h4>Grilled Quesadilla</h4><p>Ask about availability and pricing.</p></div>
 <a href="#menu">All categories ↑</a></section>
 <section class="category" tabindex="-1" id="burgers"><h3>Burgers</h3>
 <article><h4>Walk Up Burger</h4><strong>$5.99</strong><p>American cheese, grilled onions, pickles, lettuce, tomato, mayo, and bacon.</p></article>
@@ -61,6 +62,7 @@
 <article><h4>Chicken Sandwich</h4><strong>$4.99</strong><p>Available crispy or grilled, depending on how you want it.</p></article>
 <article><h4>Hot Ham & Cheese</h4><strong>$4.99</strong><p>Warm, toasted, and easy to like.</p></article>
 <article><h4>BBQ Pulled Pork</h4><strong>$4.99</strong><p>Smoky pulled pork on a soft bun.</p></article>
+<div class="special" id="dish-sandwich" tabindex="-1"><h4>Patty Melt</h4><p>Ask about availability and pricing.</p></div>
 <a href="#menu">All categories ↑</a></section>
 <section class="category" tabindex="-1" id="pizza"><h3>Pizza</h3>
 <article><h4>Large 16" Thin Crust</h4><strong>$12.25</strong><p>Thin crust pizza made for sharing.</p></article>
@@ -80,15 +82,16 @@
 <a href="#menu">All categories ↑</a></section>
 <section class="category" tabindex="-1" id="dessert"><h3>Dessert</h3>
 <article><h4>Funnel Stix</h4><strong>$4.99</strong><p>Served warm with chocolate or strawberry dipping sauce.</p></article>
+<div class="special" id="dish-dessert" tabindex="-1"><h4>Chocolate-Drizzled Cheesecake</h4><p>Ask about availability and pricing.</p></div>
 <a href="#menu">All categories ↑</a></section></div></section>
 <section id="photos" tabindex="-1"><b>From the kitchen</b><h2>Food photos</h2><a href="#menu">← Back to food menu</a>
-<p>Choose a photo to see it full size. Dishes and specials may vary.</p>
-<div class="photos"><figure><a href="photos/wrap.jpg" aria-label="Full photo of Wrap halves with fries"><img src="photos/wrap.jpg" alt="Wrap halves with fries" loading="lazy"></a><figcaption>Wrap &amp; fries</figcaption></figure>
-<figure><a href="photos/grilled.jpg" aria-label="Full photo of Grilled wedges with a side of lettuce"><img src="photos/grilled.jpg" alt="Grilled wedges with a side of lettuce" loading="lazy"></a><figcaption>Grilled quesadilla</figcaption></figure>
-<figure><a href="photos/soup.jpg" aria-label="Full photo of Sandwich with a cup of soup"><img src="photos/soup.jpg" alt="Sandwich with a cup of soup" loading="lazy"></a><figcaption>Onion ring sandwich &amp; soup</figcaption></figure>
-<figure><a href="photos/sandwich.jpg" aria-label="Full photo of Toasted sandwich and fries"><img src="photos/sandwich.jpg" alt="Toasted sandwich and fries" loading="lazy"></a><figcaption>Toasted melt &amp; fries</figcaption></figure>
-<figure><a href="photos/fries.jpg" aria-label="Full photo of Open sandwich topped with melted cheese and a side of fries"><img src="photos/fries.jpg" alt="Open sandwich topped with melted cheese and a side of fries" loading="lazy"></a><figcaption>Open-faced cheese sub &amp; fries</figcaption></figure>
-<figure><a href="photos/dessert.jpg" aria-label="Full photo of Dessert drizzled with chocolate"><img src="photos/dessert.jpg" alt="Dessert drizzled with chocolate" loading="lazy"></a><figcaption>Dessert with chocolate drizzle</figcaption></figure></div></section>
+<p>Choose a photo to enlarge it or select the dish name to find it on the menu. Specials and sides may vary.</p>
+<div class="photos"><figure><a href="photos/wrap.jpg" aria-label="Full photo of Wrap halves with fries"><img src="photos/wrap.jpg" alt="Wrap halves with fries" loading="lazy"></a><figcaption><a href="#dish-wrap">Grilled Chicken Wrap →</a></figcaption></figure>
+<figure><a href="photos/grilled.jpg" aria-label="Full photo of Grilled wedges with a side of lettuce"><img src="photos/grilled.jpg" alt="Grilled wedges with a side of lettuce" loading="lazy"></a><figcaption><a href="#dish-grilled">Grilled Quesadilla →</a></figcaption></figure>
+<figure><a href="photos/soup.jpg" aria-label="Full photo of Sandwich with a cup of soup"><img src="photos/soup.jpg" alt="Sandwich with a cup of soup" loading="lazy"></a><figcaption><a href="#dish-soup">Shredded BBQ Chicken Sandwich →</a></figcaption></figure>
+<figure><a href="photos/sandwich.jpg" aria-label="Full photo of Toasted sandwich and fries"><img src="photos/sandwich.jpg" alt="Toasted sandwich and fries" loading="lazy"></a><figcaption><a href="#dish-sandwich">Patty Melt →</a></figcaption></figure>
+<figure><a href="photos/fries.jpg" aria-label="Full photo of Open sandwich topped with melted cheese and a side of fries"><img src="photos/fries.jpg" alt="Open sandwich topped with melted cheese and a side of fries" loading="lazy"></a><figcaption><a href="#dish-fries">Stromboli →</a></figcaption></figure>
+<figure><a href="photos/dessert.jpg" aria-label="Full photo of Dessert drizzled with chocolate"><img src="photos/dessert.jpg" alt="Dessert drizzled with chocolate" loading="lazy"></a><figcaption><a href="#dish-dessert">Chocolate-Drizzled Cheesecake →</a></figcaption></figure></div></section>
 <section id="events" tabindex="-1"><b>At the pub</b><h2>Weekly events</h2>
 <div class="events"><div>Tuesday<h3>Trivia night</h3></div><div>Wednesday<h3>DJ bingo</h3></div><div>Friday<h3>Karaoke</h3></div><div>Saturday<h3>Live music</h3></div></div>
 <p>Check with staff for start times and schedule changes.</p></section>

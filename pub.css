@@ -186,3 +186,8 @@ article{padding:24px 0;gap:10px}
 #visit dd{margin:0;font-weight:bold}
 #visit{align-items:start}
 @media(max-width:760px){#visit>div{width:100%}}
+
+.photos figcaption a{display:flex;align-items:flex-start}
+.special{padding:18px 0;border-bottom:1px dotted #afbed4}
+.special p{margin:6px 0 0;color:#475974}
+.category :is(article,.special):target{background:#eef4fc;box-shadow:inset 4px 0 #cf1932;padding-left:14px}
