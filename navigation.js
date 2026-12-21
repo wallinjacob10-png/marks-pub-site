@@ -13,3 +13,37 @@ document.addEventListener('keydown', event => {
 })
 window.addEventListener('pageshow', closeExplore)
 window.addEventListener('hashchange', closeExplore)
+
+const viewer=document.querySelector('#viewer')
+if(viewer?.showModal){
+ const links=[...document.querySelectorAll('.lane-shots a')]
+ const large=viewer.querySelector('#large')
+ let current=0, start=null
+ function displayPhoto(i){
+  current=(i+links.length)%links.length
+  large.src=links[current].href
+  large.alt=links[current].querySelector('img').alt
+  viewer.querySelector('#position').textContent='Bowling • '+(current+1)+' / '+links.length
+  viewer.querySelector('#description').textContent=large.alt
+ }
+ links.forEach((link,i)=>link.addEventListener('click',event=>{
+  if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return
+  event.preventDefault()
+  displayPhoto(i)
+  viewer.showModal()
+ }))
+ viewer.querySelector('#dismiss').onclick=()=>viewer.close()
+ viewer.querySelector('#prev').onclick=()=>displayPhoto(current-1)
+ viewer.querySelector('#next').onclick=()=>displayPhoto(current+1)
+ viewer.addEventListener('keydown',e=>{
+  if(e.key==='ArrowLeft')displayPhoto(current-1)
+  if(e.key==='ArrowRight')displayPhoto(current+1)
+ })
+ large.ontouchstart=e=>{start=e.touches.length===1?e.touches[0].clientX:null}
+ large.ontouchend=e=>{
+  if(start===null)return
+  const delta=e.changedTouches[0].clientX-start
+  if(Math.abs(delta)>48)displayPhoto(current+(delta<0?1:-1))
+  start=null
+ }
+}

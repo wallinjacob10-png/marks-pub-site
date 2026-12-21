@@ -84,7 +84,7 @@
 <article><h4>Funnel Stix</h4><strong>$4.99</strong><p>Served warm with chocolate or strawberry dipping sauce.</p></article>
 <div class="special" id="dish-dessert" tabindex="-1"><h4>Chocolate-Drizzled Cheesecake</h4><p>Ask about availability and pricing.</p></div>
 <a href="#menu">All categories ↑</a></section></div></section>
-<section id="photos" tabindex="-1"><b>From the kitchen</b><h2>Food photos</h2><a href="#menu">← Back to food menu</a>
+<section id="photos" tabindex="-1"><b>From the kitchen</b><h2>Food photos</h2><div class="photo-nav"><a href="#menu">← Back to food menu</a><a href="#lane-photos">Bowling photos ↓</a></div>
 <p>Choose a photo to enlarge it or select the dish name to find it on the menu. Specials and sides may vary.</p>
 <div class="photos"><figure><a href="photos/wrap.jpg" aria-label="Full photo of Wrap halves with fries"><img src="photos/wrap.jpg" alt="Wrap halves with fries" loading="lazy"></a><figcaption><a href="#dish-wrap">Grilled Chicken Wrap →</a></figcaption></figure>
 <figure><a href="photos/grilled.jpg" aria-label="Full photo of Grilled wedges with a side of lettuce"><img src="photos/grilled.jpg" alt="Grilled wedges with a side of lettuce" loading="lazy"></a><figcaption><a href="#dish-grilled">Grilled Quesadilla →</a></figcaption></figure>
@@ -92,6 +92,15 @@
 <figure><a href="photos/sandwich.jpg" aria-label="Full photo of Toasted sandwich and fries"><img src="photos/sandwich.jpg" alt="Toasted sandwich and fries" loading="lazy"></a><figcaption><a href="#dish-sandwich">Patty Melt →</a></figcaption></figure>
 <figure><a href="photos/fries.jpg" aria-label="Full photo of Open sandwich topped with melted cheese and a side of fries"><img src="photos/fries.jpg" alt="Open sandwich topped with melted cheese and a side of fries" loading="lazy"></a><figcaption><a href="#dish-fries">Stromboli →</a></figcaption></figure>
 <figure><a href="photos/dessert.jpg" aria-label="Full photo of Dessert drizzled with chocolate"><img src="photos/dessert.jpg" alt="Dessert drizzled with chocolate" loading="lazy"></a><figcaption><a href="#dish-dessert">Chocolate-Drizzled Cheesecake →</a></figcaption></figure></div></section>
+<section id="lane-photos" tabindex="-1"><b>Inside Mark’s Pub</b><h2>Duckpin bowling</h2>
+ <p>Take a look at the four lanes and the seating beside them.</p>
+ <div class="lane-shots"><a href="photos/marks-pub-bowling-room.webp" aria-label="Enlarge photo 1 of 6 — A view from the high-top tables toward all four duckpin lanes"><img src="photos/marks-pub-bowling-room.webp" alt="A view from the high-top tables toward all four duckpin lanes" width="910" height="512" loading="lazy"></a>
+<a href="photos/marks-pub-glow-lanes.webp" aria-label="Enlarge photo 2 of 6 — Blue lanes beneath the Mark’s Pub scoring screens"><img src="photos/marks-pub-glow-lanes.webp" alt="Blue lanes beneath the Mark’s Pub scoring screens" width="910" height="512" loading="lazy"></a>
+<a href="photos/marks-pub-neon-bowling.webp" aria-label="Enlarge photo 3 of 6 — Red lane lights beside the bowling tables"><img src="photos/marks-pub-neon-bowling.webp" alt="Red lane lights beside the bowling tables" width="910" height="512" loading="lazy"></a>
+<a href="photos/marks-pub-four-lanes.webp" aria-label="Enlarge photo 4 of 6 — All four lanes with overhead scoring screens"><img src="photos/marks-pub-four-lanes.webp" alt="All four lanes with overhead scoring screens" width="910" height="512" loading="lazy"></a>
+<a href="photos/marks-pub-neon-signs.webp" aria-label="Enlarge photo 5 of 6 — Neon burger and Mark’s Pub artwork beside the lanes"><img src="photos/marks-pub-neon-signs.webp" alt="Neon burger and Mark’s Pub artwork beside the lanes" width="910" height="512" loading="lazy"></a>
+<a href="photos/marks-pub-seating-area.webp" aria-label="Enlarge photo 6 of 6 — Laneside seating, ball return and scoring console"><img src="photos/marks-pub-seating-area.webp" alt="Laneside seating, ball return and scoring console" width="910" height="512" loading="lazy"></a></div>
+ <a href="reserve.html">Bowling details &amp; request preview →</a></section>
 <section id="events" tabindex="-1"><b>At the pub</b><h2>Weekly events</h2>
 <div class="events">
 <div>Tuesday<h3>Trivia night</h3></div>
@@ -114,9 +123,15 @@
 <a href="apply.html">Careers at Mark’s Pub →</a></div></section>
 <aside id="bowling" class="lanes">
 <div><b>Coming to Mark’s Pub</b><h2>Duckpin bowling</h2>
-<p>Four lanes, up to five bowlers per lane. Explore the request form before booking opens.</p></div>
-<a href="reserve.html">Preview a bowling request →</a>
+<p>Four lanes, up to five bowlers per lane. Explore the request form before booking opens.</p>
+<a href="reserve.html">Preview a bowling request →</a></div>
+<a class="lane-teaser" href="#lane-photos"><img src="photos/marks-pub-glow-lanes.webp" alt="Browse the bowling room photos" width="910" height="512" loading="lazy"></a>
 </aside>
 </div></main>
 <footer><div class="wrap">Mark’s Pub · Camby, Indiana <a href="#top">Back to top ↑</a></div></footer>
+<dialog id="viewer" aria-label="Bowling photos">
+<div class="viewer-top"><span id="position" aria-live="polite"></span><button type="button" id="dismiss" autofocus>Close ×</button></div>
+<img id="large" alt="">
+<div class="viewer-nav"><button id="prev" aria-label="Previous photo">←</button><span id="description" aria-live="polite"></span><button id="next" aria-label="Next photo">→</button></div>
+</dialog>
 </body></html>

@@ -192,3 +192,33 @@ article{padding:24px 0;gap:10px}
 .special{padding:18px 0;border-bottom:1px dotted #afbed4}
 .special p{margin:6px 0 0;color:#475974}
 .category :is(article,.special):target{background:#eef4fc;box-shadow:inset 4px 0 #cf1932;padding-left:14px}
+
+.photo-nav,.viewer-top,.viewer-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.lane-shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:20px 0}
+.lane-shots a,.lane-teaser{display:block;min-width:0;min-height:0;border-radius:10px;overflow:hidden;cursor:zoom-in}
+.lane-shots img,.lane-teaser img{width:100%;height:auto;display:block}
+.lane-shots a:hover img,.lane-teaser:hover img{filter:brightness(1.18)}
+.lanes>div{flex:1 1 320px}
+.lanes .lane-teaser{flex:1 1 340px;cursor:pointer}
+.bowling-hero .wrap{display:grid;grid-template-columns:4fr 5fr;gap:5%}
+.bowling-hero h1{font-size:clamp(2.6rem,5vw,4.6rem)}
+.bowling-hero .lane-shots{margin:0;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;min-width:0}
+.bowling-hero .lane-shots a:first-child{grid-column:1/-1}
+#viewer{width:min(96vw,964px);padding:12px 16px;border:0;border-radius:14px;background:#091f4d;color:white}
+#viewer::backdrop{background:#030c21e6}
+html:has(#viewer[open]){overflow:hidden}
+#large{width:100%;height:auto;max-height:calc(95dvh - 162px);display:block;object-fit:contain;margin:10px auto;touch-action:pan-y pinch-zoom}
+.viewer-nav{flex-wrap:nowrap;text-align:center}
+#viewer button{min-width:46px;min-height:44px;background:white;color:#102957;border:0;border-radius:7px;padding:6px 12px;font:bold 1rem Arial;cursor:pointer}
+#viewer button:focus-visible{outline-color:#ffd577}
+@media(max-width:850px){
+ .bowling-hero .wrap{grid-template-columns:1fr;gap:26px}
+ .lane-shots{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .bowling-hero .lane-shots{gap:5px}
+}
+@media(max-width:500px){
+ #viewer{padding:10px;font-size:.88rem}
+ .lane-shots{grid-template-columns:1fr}
+}
+@media print{#lane-photos,.lane-shots,.photo-nav{display:none}}
+.bowling-hero .lane-shots a:not(:first-child) img{min-height:44px;object-fit:cover}
