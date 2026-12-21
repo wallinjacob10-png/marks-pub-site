@@ -47,20 +47,3 @@ if(viewer?.showModal){
   start=null
  }
 }
-
-const scenes=document.querySelector('#scenes')
-if(scenes){
- const hero=document.querySelector('.feature')
- const bar={src:hero.src,alt:hero.alt}
- const bowling=document.querySelector('.lane-shots img')
- scenes.hidden=false
- scenes.addEventListener('click',event=>{
-   const chosen=event.target.closest('button')
-   if(!chosen)return
-   const source=chosen.dataset.view==='bar'?bar:bowling
-   hero.src=source.src
-   hero.alt=source.alt
-   hero.dataset.scene=chosen.dataset.view
-   for(const b of scenes.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b===chosen))
- })
-}

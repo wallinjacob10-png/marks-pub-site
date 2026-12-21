@@ -76,7 +76,7 @@ h1{font-size:clamp(2.5rem,6.6vw,5rem)}
 .home .hero .wrap>div{padding:48px 0}
 .hero b{display:flex;align-items:center;gap:10px}
 .hero b:before{content:"";width:30px;height:4px;background:#ff5365}
-.feature{width:47%;height:100%;object-fit:cover;position:absolute;top:0;right:0;object-position:50% 28%}
+.feature{width:47%;height:100%;object-fit:cover;position:absolute;top:0;right:0;object-position:10% 50%}
 
 
 
@@ -224,7 +224,6 @@ html:has(#viewer[open]){overflow:hidden}
 .bowling-hero .lane-shots a:not(:first-child) img{min-height:44px;object-fit:cover}
 
 /* Frame the bar high enough to retain the TVs and counter. */
-.feature[data-scene="bar"]{object-position:50% 19%}
 #bar-photos{
   display:grid;
   grid-template-columns:minmax(0,365px) minmax(0,1fr);
@@ -237,7 +236,7 @@ html:has(#viewer[open]){overflow:hidden}
   background:#eef4fc;
 }
 #bar-photos>a{display:block;cursor:zoom-in}
-.bar-portrait{width:100%;height:auto;display:block;border-radius:10px}
+.bar-portrait{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:50% 19%;display:block;border-radius:10px}
 #bar-photos p{max-width:46ch;color:#344b6b}
 #bar-photos div a{margin-right:16px}
 .photos img[src$="/wrap.jpg"]{object-position:50% 28%}
@@ -248,12 +247,5 @@ html:has(#viewer[open]){overflow:hidden}
   #bar-photos{grid-template-columns:minmax(0,1fr);gap:20px}
   #bar-photos>a{width:100%;max-width:365px;justify-self:center}
   #bar-photos>div{grid-row:1}
-  .feature[data-scene]{height:clamp(186px,58vw,330px)}
 }
 @media print{#bar-photos{display:none}}
-#scenes:not([hidden]){display:flex;position:absolute;right:16px;bottom:16px;padding:4px;background:#061638ed;border:1px solid #ffffff80;border-radius:30px;box-shadow:0 3px 15px #0004}
-#scenes button{min-height:44px;padding:0 18px;border:0;border-radius:22px;background:transparent;color:white;font:bold .9rem Arial;cursor:pointer}
-#scenes button[aria-pressed=true]{background:white;color:#0d2a59}
-#scenes button:hover{text-decoration:underline}
-@media(max-width:760px){#scenes:not([hidden]){right:10px;bottom:42px}}
-@media print{#scenes{display:none!important}}
