@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="form-action 'none'; connect-src 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bowling request preview | Mark’s Pub</title>
+<link rel="stylesheet" href="pub.css">
+<style>
+body{background:#eef4fc}main{width:min(92%,660px);margin:24px auto;background:white;padding:clamp(18px,4vw,36px);border-radius:14px;border-top:4px solid #c7162e}
+h1{font-size:2.3rem}h2{font-size:1.5rem}label,legend{font-weight:bold}
+select,input,button{font:inherit;padding:11px;border:1px solid #7891b6;border-radius:7px;background:white;color:#09265f;min-height:46px}
+select,input{display:block;width:100%;margin:6px 0 18px}
+button{cursor:pointer;font-weight:bold}button:disabled{opacity:.6;cursor:default}
+button[aria-pressed=true]{color:white;background:#09265f}button.primary{background:#bf142b;color:white;border:none;width:100%}
+#times{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:9px;margin:10px 0 20px}
+#alert{color:#a51a28}.note{background:#eef4fc;padding:14px;border-radius:8px}
+#quick{display:flex;gap:10px}#quick button{flex:1}
+#emailError,#timeError{color:#a51a28;font-weight:bold}
+#summary{font-weight:bold}#lanes{margin-top:-10px}
+input[type=date]{min-width:0;max-width:100%}
+#detail{border:1px solid #d1ddec;border-radius:12px;padding:0 18px;margin:20px 0}
+#detail div{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:4px 16px;padding:13px 0}
+#detail div+div{border-top:1px solid #dce5f1}
+dt{color:#455876}dd{font-weight:700;margin:0}
+#state{font-size:1.6rem;line-height:1.2}
+#confirm{padding:14px;background:#fff4ef;border-radius:8px}
+#confirm button{margin:4px}#yes{color:#b41328}
+#next{margin:20px 0;gap:8px 18px}
+#next a:first-child{background:#123c87;color:white;padding:10px 16px;border-radius:7px;text-decoration:none}
+details{border-top:1px solid #d1ddec;padding-top:12px}
+details summary{position:static;display:list-item;min-height:0;cursor:pointer;font-weight:bold}
+details summary::after{display:none}
+#messages p{white-space:pre-line;line-height:1.75}
+#window{font-size:.95rem;color:#455876}
+#summary,#lanes{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.part{display:inline-flex;align-items:center;gap:12px}
+.part+.part::before{content:"";width:9px;height:9px;border-radius:50%;background:#cf1932;flex:none}
+[hidden]{display:none!important}.pricing{padding:0 0 20px;border:0}
+.pricing summary{color:#103e94}
+.party{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.party>*{min-width:0}
+#lanes{margin:0 0 18px;color:#103e94;font-weight:bold}
+#price{padding:12px;border-left:4px solid #cf1932;background:#eef4fc}
+@media(max-width:370px){.party{grid-template-columns:1fr;gap:0}}
+</style></head>
+<body><main>
+<a class="return-home" href="index.html#top">← Back to website</a><br>
+<b>Mark’s Pub · Bowling preview</b>
+<h1>Request a bowling time</h1>
+<p class="note">Try the form with sample details. This preview won’t reserve lanes, send emails or take payment.</p>
+<section class="pricing"><h2>Lane pricing</h2>
+<p>Rates for 60, 90 and 120 minutes will be posted before booking opens.</p>
+<details><summary>Proposed deposit and arrival policy</summary><p>Under review: a $50 deposit by phone and a 15-minute grace period before a late party could lose its time. Neither policy is final. Do not enter payment details.</p></details></section>
+<noscript>Enable JavaScript to try the request form.</noscript>
+<p id="alert" role="alert" tabindex="-1"></p>
+<a id="retry" href="bowling-request.html" hidden>Start a new request</a>
+<form id="booking" hidden autocomplete="off">
+<label for="day">Bowling date</label>
+<input id="day" type="date" required aria-describedby="window">
+<div id="quick"><button type="button" id="today">Today</button><button type="button" id="tomorrow">Tomorrow</button></div>
+<p id="window"></p>
+<h2>Your party</h2>
+<p id="capacity">Include children in your total. Maximum 5 bowlers per lane, 4 lanes and 20 bowlers per group.</p>
+<div class="party">
+<label>Total bowlers<input id="guests" type="number" inputmode="numeric" min="1" max="20" step="1" value="1" required aria-describedby="capacity lanes"></label>
+<label>Lanes requested<select id="laneCount" aria-describedby="lanes"></select></label></div>
+<div id="lanes" aria-live="polite"></div>
+<label>How many are children?<input id="kids" type="number" min="0" step="1" value="0" required></label>
+<label>Brief party description<input id="description" placeholder="Birthday party, 2 additional spectators" required maxlength="350"></label>
+
+<label>How long do you want to bowl?<select id="minutes">
+<option selected value="60">60 minutes</option>
+<option value="90">90 minutes</option><option value="120">120 minutes</option>
+</select></label>
+<strong>Preferred start time</strong><p>Camby time. These are possible start times, not live availability. One hour minimum. Ask staff about extensions.</p>
+<div id="timeError" role="alert"></div>
+<div id="times" role="group" aria-label="Start time" tabindex="-1"></div>
+<label>Your name<input id="name" required maxlength="100"></label>
+<p>Give us a phone number or email so staff can follow up.</p>
+<label>Phone<input id="phone" type="tel" maxlength="24" placeholder="(317) 555-0123"></label>
+<label>Email<input id="email" type="email" maxlength="254" placeholder="name@example.com"></label>
+<p id="price" aria-live="polite"></p>
+<p id="summary" aria-live="polite"></p>
+<button class="primary" id="book" disabled>Preview request</button>
+</form>
+<div id="receipt" hidden>
+<h2 id="state" tabindex="-1"></h2>
+<dl id="detail"></dl>
+<button id="edit" type="button">Edit request</button><p>No lane is reserved. When booking opens, staff will check the pub’s schedule and confirm by phone or email.</p>
+<details><summary>Preview staff email</summary><div id="messages"></div></details>
+<a href="bowling-request.html">Start another request</a>
+</div>
+</main>
+<script>
+const el=id=>document.getElementById(id)
+let request,slot,day,version=0
+const dateText=d=>new Date(d+'T12:00:00').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})
+const range=(t,m)=>{
+ const n=Number(t.slice(0,2))*60+Number(t.slice(3))+Number(m)
+ return time(t)+' – '+time(String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0'))
+}
+const time=t=>t==="24:00"?"midnight":(Number(t.slice(0,2))%12||12)+t.slice(2)+(Number(t.slice(0,2))>=12?' PM':' AM')
+
+const clock=()=>new Date()
+const rules={lanes:4,capacity:5,open:11,lastStart:22,durations:[60,90,120],horizon:30}
+const local=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Indiana/Indianapolis',dateStyle:'short',timeStyle:'short'})
+const fail=(message,status=400)=>{throw Object.assign(new Error(message),{status})}
+
+ function days(){
+   const today=local.format(clock()).slice(0,10)
+   return Array.from({length:rules.horizon},(_,i)=>new Date(Date.parse(today)+86400000*i).toISOString().slice(0,10))
+ }
+ function slots(day,minutes=60,guests=1){
+   if(!days().includes(day))fail('Choose a date within the booking window.')
+   if(!rules.durations.includes(minutes))fail('Choose 60, 90 or 120 minutes.')
+   if(!Number.isInteger(guests)||guests<1||guests>20)fail('Choose 1 to 20 bowlers.')
+   const close=[5,6].includes(new Date(day).getUTCDay())?26:24
+   const output=[]
+   for(let t=rules.open*60;t<=rules.lastStart*60&&t+minutes<=close*60;t+=30){
+     const slot=String(Math.floor(t/60)).padStart(2,'0')+(t%60?':30':':00')
+     if(day+' '+slot>local.format(clock()))output.push({slot})
+   }
+   return output
+ }
+
+async function api(path,data){
+ if(!data){
+  const q=new URL(path,location.href).searchParams
+  const day=q.get('day')||days()[1]
+  return {days:days(),day,rules,slots:slots(day,Number(q.get('minutes')))}
+ }
+ const {day,slot,minutes,guests,kids,name,phone,email,description,lanes}=data
+   if(![name,phone,email,description,day,slot].every(v=>typeof v==='string'&&v.length<=350)||!name.trim()||!description.trim())fail('Provide your name and a brief party description.')
+   if(!Number.isInteger(kids)||kids<0||kids>guests)fail('Children must be included in the total number of bowlers.')
+   if(!phone&&!email)fail('Enter a phone number or email.')
+   if(phone&&!/^(?:\+?1)?\d{10}$/.test(phone.replace(/[\s().-]/g,'')))fail('Use a ten-digit phone number.')
+   if(email&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))fail('Use an email such as alex@example.com.')
+   if(!Number.isInteger(lanes)||lanes<Math.ceil(guests/rules.capacity)||lanes>rules.lanes)fail('Choose enough lanes for your party, up to four.')
+
+ if(!slots(day,minutes,guests).some(t=>t.slot===slot))fail('Choose a valid future time.',409)
+ return {...data,reference:'Sample only'}
+}
+function error(e){
+ el('alert').textContent=e.status?e.message:'Connection interrupted. Retry with the same details to avoid a duplicate request.'
+ el('alert').focus()
+ if(el('booking').hidden&&el('receipt').hidden){
+   el('retry').hidden=false
+   if(e.status!==404){el('retry').href=location.href.split('#')[0]+location.hash;el('retry').textContent='Retry loading';el('retry').onclick=()=>location.reload()}
+ }
+}
+function parts(id,values){
+ el(id).replaceChildren(...values.map(text=>{
+  const span=document.createElement('span')
+  span.className='part';span.textContent=text;return span
+ }))
+}
+let extraChoice=null
+function syncLanes(){
+ const guests=el('guests'),select=el('laneCount')
+ el('kids').max=guests.value
+ if(!guests.validity.valid){
+  el('lanes').textContent='Enter a whole number from 1 to 20.'
+  select.replaceChildren()
+  el('price').textContent='Rates pending'
+  el('summary').textContent=''
+  return
+ }
+ const min=Math.ceil(+guests.value/5)
+ select.replaceChildren()
+ for(let n=min;n<=4;n++)select.add(new Option(n+(n===1?' lane':' lanes'),n))
+ if(extraChoice>=min)select.value=extraChoice
+ else extraChoice=null
+ el('lanes').textContent='Minimum for your group: '+min+(min===1?' lane.':' lanes.')+(min<4?' You can request extra lanes.':'')
+ el('price').textContent=select.selectedOptions[0].textContent+' for '+el('minutes').value+' minutes — price pending. No payment due.'
+ summary()
+}
+el('guests').oninput=syncLanes
+el('laneCount').onchange=()=>{extraChoice=+el('laneCount').value;syncLanes()}
+function summary(){
+ if(!slot||!el('laneCount').value){el('summary').textContent='Choose a start time to finish your request.';return}
+ const n=Number(el('guests').value)
+ parts('summary',[dateText(day),range(slot,el('minutes').value),n+(n===1?' guest':' guests'),el('laneCount').selectedOptions[0].textContent])
+}
+async function load(date){
+ const current=++version
+ el('book').disabled=true
+ el('times').replaceChildren()
+ el('timeError').textContent=''
+ slot=null;summary()
+ if(date!==undefined&&(!date||!el('day').validity.valid)){
+   el('summary').textContent='Choose a date within the displayed booking window.'
+   return
+ }
+ const params=new URLSearchParams({day:date||'',minutes:el('minutes').value,guests:1})
+ const r=await api('/availability?'+params)
+ if(current!==version)return
+ day=r.day;request=r.request
+ Object.assign(el('day'),{min:r.days[0],max:r.days.at(-1),value:day})
+ el('window').textContent='Booking window ⁠— '+r.days.length+' days, including today. Dates after '+dateText(r.days.at(-1))+' aren’t open yet.'
+ for(const [i,id] of ['today','tomorrow'].entries()){
+  el(id).setAttribute('aria-pressed',String(day===r.days[i]))
+  el(id).onclick=()=>{el('day').value=r.days[i];refresh()}
+ }
+ syncLanes()
+ for(const s of r.slots){
+ const b=document.createElement('button')
+ b.type='button';b.disabled=false
+ b.textContent=time(s.slot)
+ b.setAttribute('aria-pressed','false')
+ b.onclick=()=>{for(const other of el('times').children)other.setAttribute('aria-pressed',String(other===b));slot=s.slot;el('timeError').textContent='';summary();el('alert').textContent=''}
+ el('times').append(b)
+ }
+ if(!r.slots.length)el('summary').textContent='No more start times today. Choose another date.'
+ el('booking').hidden=false
+ el('book').disabled=!r.slots.length
+}
+function show(r){
+ el('booking').hidden=true
+ el('receipt').hidden=false
+ el('state').textContent='Request preview — not sent'
+ const rows=[['Date',dateText(r.day)],['Time',range(r.slot,r.minutes)],['Duration',r.minutes+' minutes'],['Bowlers',r.guests],['Children included',r.kids],['Lanes requested',r.lanes],['Price','Pending — no payment due'],['Group',r.description],['Name',r.name],['Phone',r.phone],['Email',r.email],['Reference',r.reference]].filter(([,v])=>v!=='')
+ for(const [key,value] of rows){
+   const row=document.createElement('div'),dt=document.createElement('dt'),dd=document.createElement('dd')
+   dt.textContent=key;dd.textContent=value;row.append(dt,dd);el('detail').append(row)
+ }
+ el('messages').style.whiteSpace='pre-line'
+ el('messages').textContent='New bowling request — check the local schedule before confirming.\n'+rows.map(pair=>pair.join(' — ')).join('\n')
+ el('state').focus()
+}
+function refresh(){el('alert').textContent='';load(el('day').value).catch(error)}
+for(const id of ['day','minutes'])el(id).onchange=refresh
+el('edit').onclick=()=>{
+ el('detail').replaceChildren()
+ el('receipt').hidden=true;el('booking').hidden=false
+ request=null
+ el('book').disabled=false;el('guests').focus()
+}
+el('booking').onsubmit=async e=>{
+ e.preventDefault()
+ if(!slot){el('timeError').textContent='Select a preferred start time.';el('times').focus();return}
+ el('book').disabled=true;el('alert').textContent=''
+ const value=id=>el(id).value.trim()
+ try{
+   show(await api('/request',{request,day,slot,minutes:+value('minutes'),guests:+value('guests'),lanes:+value('laneCount'),kids:+value('kids'),name:value('name'),description:value('description'),phone:value('phone'),email:value('email')}))
+ }catch(e){
+   if(e.status===409)await load(day).catch(error)
+   else el('book').disabled=false
+   error(e)
+ }
+}
+load().catch(error)
+</script></body></html>

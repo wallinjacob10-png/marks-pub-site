@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="form-action 'none'; connect-src 'none'">
+<title>Application preview | Mark’s Pub</title>
+<link rel="stylesheet" href="pub.css">
+<style>
+body{background:#eef4fc}main{width:min(92%,700px);margin:24px auto;background:white;padding:clamp(18px,4vw,36px);border-radius:14px;border-top:4px solid #cf1932}
+h1{font-size:2.3rem}h2{font-size:1.5rem;margin:24px 0 14px}
+input,select,textarea,button{display:block;max-width:100%;width:100%;min-width:0;padding:12px;border:1px solid #7891b6;border-radius:7px;font:inherit;color:#09265f;background:white;margin:6px 0 18px}
+label,legend,button{font-weight:bold}button{cursor:pointer;background:#123c87;color:white;border:0}
+button:hover{background:#09265f}fieldset{min-width:0;border:0;margin:0;padding:0}
+fieldset label:has(input[type=checkbox]){display:inline-flex;gap:8px;align-items:center;min-height:44px;margin-right:12px;font-weight:400}
+input[type=checkbox]{width:20px;height:20px;margin:0;accent-color:#103e94}
+.note,article{background:#eef4fc;padding:16px;border-radius:10px;margin:12px 0;display:block}
+article p{white-space:pre-wrap;margin:0;color:#102957}
+[role=alert]{color:#a51a28}#reset{background:white;color:#123c87;border:1px solid #7891b6}
+[hidden]{display:none!important}#file{font-size:.9rem}#remove{background:white;color:#123c87}
+</style></head>
+<body><main>
+<a class="return-home" href="index.html#top">← Back to website</a><br>
+<b>Mark’s Pub · Careers preview</b><h1>Work with us</h1>
+<p class="note">Sample positions only. Use fictional details. This preview does not save applications or send email.</p>
+<noscript>Enable JavaScript to preview the application.</noscript>
+<form id="application" autocomplete="off">
+<label>Position of interest<select id="role" required><option value="">Choose a role</option><option>Server</option><option>Bartender</option><option>Cook</option><option>Kitchen</option><option>Party host</option></select></label>
+<label>Full name<input id="person" required maxlength="100" pattern=".*\S.*" placeholder="Alex Taylor"></label>
+<fieldset><legend>How can we reach you?</legend>
+<p id="contactHint">Enter a phone number, an email address or both.</p>
+<label for="phone">Phone number</label>
+<input id="phone" type="tel" maxlength="24" placeholder="(317) 555-0123" aria-describedby="contactHint contactError">
+<label for="address">Email address</label>
+<input id="address" type="email" maxlength="254" placeholder="alex@example.com" aria-describedby="contactHint contactError">
+<div id="contactError" role="alert"></div>
+</fieldset>
+<fieldset><legend>When can you work?</legend>
+<label><input type="checkbox" value="Weekdays"> Weekdays</label>
+<label><input type="checkbox" value="Evenings"> Evenings</label>
+<label><input type="checkbox" value="Weekends"> Weekends</label>
+</fieldset>
+<p id="message" role="alert"></p>
+<label>Relevant experience (optional)<textarea rows="3" id="experience" maxlength="800" placeholder="Tell us about your experience or what you’d like to learn."></textarea></label>
+<label for="file">Résumé or supporting file (optional)</label>
+<p id="fileHint">Choose one file. Only its name appears in this preview. Nothing is uploaded.</p>
+<input type="file" id="file" aria-describedby="fileHint">
+<button type="button" id="remove" hidden>Remove file</button>
+<button type="submit">Review application →</button>
+</form>
+<div id="review" hidden>
+<h2 tabindex="-1" id="heading">Review your application</h2>
+<p>Drafts only. Nothing has been sent.</p>
+<article><b>Hiring inbox preview</b><p id="manager"></p></article>
+<article><b id="response">Applicant email preview</b><p id="reply"></p></article>
+<button id="edit">Edit details</button><button id="reset">Clear test application</button>
+</div>
+
+</main>
+<script>
+const el=id=>document.getElementById(id)
+el('file').onchange=()=>{el('remove').hidden=!el('file').files.length}
+el('remove').onclick=()=>{el('file').value='';el('remove').hidden=true;el('file').focus()}
+for(const id of ['phone','address'])el(id).oninput=()=>{el('contactError').textContent=''}
+el('application').onsubmit=e=>{
+ e.preventDefault()
+ const shifts=Array.from(document.querySelectorAll('input:checked'),x=>x.value)
+ const email=el('address').value.trim(),phone=el('phone').value.trim()
+ el('message').textContent=el('contactError').textContent=''
+ if(!phone&&!email){
+   el('contactError').textContent='Enter a phone number or email address so we can reach you.'
+   el('phone').focus();return
+ }
+ if(phone&&!/^(?:\+?1)?\d{10}$/.test(phone.replace(/[\s().-]/g,''))){
+   el('contactError').textContent='Enter a 10-digit US phone number, such as (317) 555-0123.'
+   el('phone').focus();return
+ }
+ if(email&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){
+   el('contactError').textContent='Enter an email such as alex@example.com.'
+   el('address').focus();return
+ }
+ if(!shifts.length){
+   el('message').textContent='Choose at least one time you can work.'
+   document.querySelector('input[type=checkbox]').focus();return
+ }
+ el('message').textContent=''
+ const role=el('role').value,name=el('person').value.trim()
+ const file=el('file').files[0]
+ el('manager').textContent=[role,name,phone&&'Phone — '+phone,email&&'Email — '+email,'Availability — '+shifts.join(', '),el('experience').value.trim(),file&&'Selected file — '+file.name].filter(Boolean).join('\n')
+ el('response').textContent=email?'Applicant email preview':'Phone follow-up'
+ el('reply').textContent=email?'Hi '+name+',\n\nThank you for applying to Mark’s Pub for the '+role+' position. If we’d like to schedule an interview, we’ll contact you by '+(phone?'phone or email.':'email.'):'No email provided. Staff can call '+phone+' to follow up.'
+ el('application').hidden=true;el('review').hidden=false;el('heading').focus()
+}
+el('edit').onclick=()=>{
+ el('review').hidden=true;el('application').hidden=false;el('role').focus()
+}
+el('reset').onclick=()=>{
+ el('application').reset()
+ el('remove').hidden=true
+ el('manager').textContent=el('reply').textContent=''
+ el('edit').click()
+}
+</script></body></html>
